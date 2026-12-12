@@ -14,17 +14,17 @@ export declare const interviewReportSchemaZodd: z.ZodObject<{
     skillGap: z.ZodArray<z.ZodObject<{
         skill: z.ZodString;
         severity: z.ZodEnum<{
+            high: "high";
             low: "low";
             medium: "medium";
-            high: "high";
         }>;
     }, z.core.$strip>>;
     preparationPlan: z.ZodArray<z.ZodObject<{
         day: z.ZodNumber;
         focus: z.ZodEnum<{
+            high: "high";
             low: "low";
             medium: "medium";
-            high: "high";
         }>;
         tasks: z.ZodString;
     }, z.core.$strip>>;

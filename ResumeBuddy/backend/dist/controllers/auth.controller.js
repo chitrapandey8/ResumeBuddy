@@ -25,9 +25,10 @@ export const Signup = async (req, res) => {
             });
             const token = jwt.sign({ id: user._id, username: username }, process.env.JWT_SECRET, { expiresIn: "1d" });
             //Create A Token
-            res.cookie("token", `Bearer ${token}`, {
+            res.cookie("token", token, {
                 httpOnly: true,
-                secure: process.env.NODE_ENV === "production"
+                secure: true,
+                sameSite: "none",
             });
             return res.status(200).json({
                 message: `User Created Successfully`,
@@ -52,9 +53,10 @@ export const Signin = async (req, res) => {
             if (isMatched) {
                 const token = jwt.sign({ id: isPresent._id, username: username }, process.env.JWT_SECRET, { expiresIn: "1d" });
                 //Create A Token
-                res.cookie("token", `Bearer ${token}`, {
+                res.cookie("token", token, {
                     httpOnly: true,
-                    secure: process.env.NODE_ENV === "production"
+                    secure: true,
+                    sameSite: "none",
                 });
                 return res.status(200).json({
                     message: `User Login`,
@@ -85,9 +87,8 @@ export const Signin = async (req, res) => {
 };
 export const Logout = async (req, res) => {
     try {
-        const rawToken = req.cookies.token;
-        if (rawToken && rawToken.startsWith("Bearer ")) {
-            const token = rawToken.split(" ")[1];
+        const token = req.cookies.token;
+        if (token) {
             const decoded = jwt.decode(token);
             if (decoded && decoded.exp) {
                 const now = Math.floor(Date.now() / 1000);
@@ -97,7 +98,11 @@ export const Logout = async (req, res) => {
                 }
             }
         }
-        res.clearCookie("token");
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+        });
         return res.status(200).json({ message: "Logged out successfully" });
     }
     catch (error) {

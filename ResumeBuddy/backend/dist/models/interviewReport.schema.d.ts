@@ -34,7 +34,7 @@ export interface IInterview extends Document {
     preparationPlan: IPreparation[];
     user: mongoose.Types.ObjectId;
 }
-declare const _default: mongoose.Model<IInterview, {}, {}, {}, mongoose.Document<unknown, {}, IInterview, {}, mongoose.DefaultSchemaOptions> & IInterview & Required<{
+declare const _default: mongoose.Model<IInterview, {}, {}, {}, Document<unknown, {}, IInterview, {}, mongoose.DefaultSchemaOptions> & IInterview & Required<{
     _id: mongoose.Types.ObjectId;
 }> & {
     __v: number;

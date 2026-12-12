@@ -16,11 +16,11 @@ export declare function generateWithRetry(input: {
     }[];
     skillGap: {
         skill: string;
-        severity: "low" | "medium" | "high";
+        severity: "high" | "low" | "medium";
     }[];
     preparationPlan: {
         day: number;
-        focus: "low" | "medium" | "high";
+        focus: "high" | "low" | "medium";
         tasks: string;
     }[];
 }>;
